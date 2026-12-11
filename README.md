@@ -2,7 +2,7 @@
 
 Extensão para Chrome e Edge que melhora o softphone do agente no Native Infinity (ETECC): indicador de qualidade da chamada, alertas, atalhos de teclado, mini-telefone flutuante e visual renovado.
 
-**Versão atual: 0.8.0**
+**Versão atual: 0.8.1**
 
 ## Baixar
 
