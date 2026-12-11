@@ -1,43 +1,50 @@
-# Native SIP Extensions
+# SIP Agent Booster
 
-Extensões do navegador (Chrome e Edge) da ETECC para o softphone do agente no Native Infinity.
+Extensão para Chrome e Edge que melhora o softphone do agente no Native Infinity (ETECC): indicador de qualidade da chamada, alertas, atalhos de teclado, mini-telefone flutuante e visual renovado.
 
-| Extensão | O que faz | Versão |
-|---|---|---|
-| [SIP Agent Booster](sip-agent-booster/) | Indicador de qualidade, alertas de chamada, atalhos, mini-telefone flutuante (PiP) com temas, atendimento automático opcional, e visual renovado do login, das filas e do histórico | 0.7.4 |
+**Versão atual: 0.8.0**
 
-## Baixar e instalar
+## Baixar
 
-### Opção 1: baixar o ZIP (mais simples)
-1. Abra a pasta [`download/`](download/) e baixe o `sip-agent-booster-<versão>.zip` mais novo (botão **Download raw file**).
-2. Extraia numa pasta fixa, por exemplo `C:\Extensoes\sip-agent-booster` (não apague nem mova depois).
-3. Abra `chrome://extensions` (no Edge: `edge://extensions`), ligue o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e escolha a pasta extraída.
-4. Recarregue a página do agente (F5).
+[**⬇ Baixar SIP-Agent-Booster.zip**](https://github.com/ChromeExtensionsETECC/Native_Sip_Extensions/raw/main/SIP-Agent-Booster.zip)
 
-O passo a passo completo, com solução de problemas, está em [`download/INSTALACAO.md`](download/INSTALACAO.md) (ou `INSTALACAO.txt`, para o Bloco de Notas).
+## Instalar (2 minutos)
 
-### Opção 2: pelo Git (atualiza com `git pull`)
-Pré-requisito: [Git](https://git-scm.com) instalado e acesso a este repositório.
+1. **Extraia o ZIP** numa pasta que você não vai apagar, por exemplo `C:\Extensoes\SIP-Agent-Booster`. O navegador lê a extensão dessa pasta, então não apague nem mova depois.
+2. Abra `chrome://extensions` (no Edge: `edge://extensions`) e ligue o **Modo do desenvolvedor**.
+3. Clique em **Carregar sem compactação** e escolha a pasta extraída (a que tem o `manifest.json`).
+4. Recarregue a página do agente (F5) e faça login normalmente.
 
-```powershell
-git clone https://github.com/ChromeExtensionsETECC/Native_Sip_Extensions.git C:\Extensoes\Native_Sip_Extensions
-```
+> Se o Chrome mostrar "Desative as extensões do modo de desenvolvedor", clique em **Cancelar**. É normal nesse tipo de instalação.
 
-Em `chrome://extensions`, **Carregar sem compactação** e escolha a subpasta `C:\Extensoes\Native_Sip_Extensions\sip-agent-booster` (a que tem o `manifest.json`).
+Requisitos: Chrome ou Edge **116 ou mais novo** (o mini-telefone depende disso).
 
-## Atualizar para uma versão nova
-- **Com Git:** feche a página do agente, rode `git pull` na pasta clonada, clique no botão de recarregar (seta circular) no cartão da extensão em `chrome://extensions` e dê F5 na página do agente.
-- **Com ZIP:** apague o conteúdo da pasta antiga, extraia o ZIP novo **na mesma pasta**, recarregue a extensão e a página.
+## Atualizar
 
-A versão instalada aparece no cartão da extensão. As novidades de cada versão aparecem na lateral da tela de login do Native.
+1. Feche a página do agente.
+2. Baixe o ZIP novo e extraia **na mesma pasta**, substituindo os arquivos.
+3. Em `chrome://extensions`, clique no botão de recarregar (seta circular) no cartão da extensão e dê F5 na página do agente.
 
-## Para quem mantém
-- Código em `sip-agent-booster/`. Antes de lançar: suba `version` no `manifest.json`, acrescente a entrada no topo de `changelog.js` e atualize o número nos manuais.
-- Gere o ZIP com os arquivos da extensão (o `manifest.json` precisa ficar na raiz do ZIP) e coloque em `download/`, trocando o ZIP antigo pelo novo.
-- Marque cada entrega com uma tag, por exemplo `git tag v0.7.4 && git push --tags`.
-- A extensão depende do desenho atual da tela do Native. Se o Native for atualizado e algo deixar de funcionar, os ajustes costumam ser nos seletores e classes dos arquivos `*.js` e `*.css`.
+As novidades de cada versão aparecem na lateral da tela de login do Native.
 
-## Observações
-- Funciona só em `eteccnet.native-infinity.com.br` e não envia nenhum dado para fora.
-- O mini-telefone flutuante exige Chrome ou Edge 116 ou mais novo.
-- No Chrome, ao abrir, pode aparecer o aviso "Desative as extensões do modo de desenvolvedor". Clique em Cancelar: é normal nesse tipo de instalação.
+## Como usar
+
+- **Indicador de qualidade** (canto inferior direito): RTT, jitter, perda e nota da chamada. Verde é boa, amarelo regular, vermelho ruim.
+- **Mini-telefone flutuante:** clique em **⧉** no indicador ou aperte **Alt+P**. Disca, atende, desliga, muta, transfere e pausa (Banheiro ou Pausa para Café; os demais motivos ficam na tela do ramal). Mantenha a guia do agente aberta.
+- **Atalhos** (na página do agente): Alt+P mini-telefone · Alt+A atender · Alt+H desligar · Alt+M mutar · Alt+D campo de discagem · Alt+Enter ligar.
+- **Configurações:** clique no ícone da extensão para ligar ou desligar recursos, trocar os atalhos, escolher teclado **quadrado ou redondo** e ajustar os alertas.
+- **Atendimento automático:** vem desligado; se ativado, atende a chamada que tocar por 10 segundos (ajustável).
+
+## Problemas comuns
+
+| Sintoma | O que fazer |
+|---|---|
+| Não aparece o indicador | Recarregue a página (F5) e confirme que a extensão está ligada em `chrome://extensions`. |
+| O ⧉ diz que o mini-telefone está indisponível | Atualize o navegador (versão 116 ou mais nova). |
+| Não aparecem notificações | Libere as notificações do Chrome no Windows (Configurações, Sistema, Notificações). |
+| A janela flutuante some | A guia do agente foi fechada ou recarregada. Abra de novo com Alt+P. |
+| Parou de funcionar depois de uma atualização do Native | Avise o responsável pela extensão, informando o que falhou. |
+
+Para desinstalar, clique em **Remover** no cartão da extensão em `chrome://extensions`.
+
+A extensão funciona só em `eteccnet.native-infinity.com.br` e não envia nenhum dado para fora.
